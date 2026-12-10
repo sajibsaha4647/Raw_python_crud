@@ -6,8 +6,8 @@ from config import TEMPLATE_DIR
 _TAG = re.compile(r"\{\{\{\s*(\w+)\s*\}\}\}|\{\{\s*(\w+)\s*\}\}")
 
 
-def render(name, **ctx):
-    text = (TEMPLATE_DIR / name).read_text(encoding="utf-8")
+def render(template, **ctx):
+    text = (TEMPLATE_DIR / template).read_text(encoding="utf-8")
 
     def replace(match):
         raw_key, safe_key = match.group(1), match.group(2)
@@ -18,6 +18,6 @@ def render(name, **ctx):
     return _TAG.sub(replace, text)
 
 
-def page(name, title="", **ctx):
-    content = render(name, **ctx)
+def page(template, title="", **ctx):
+    content = render(template, **ctx)
     return render("layout.html", title=title, content=content)

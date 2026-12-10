@@ -12,7 +12,7 @@ def find_by_id(user_id):
                 row = conn.execute("SELECT * FROM users WHERE id = ?",(user_id,)).fetchone()
     return User.from_row(row) if row else None
 
-def find_by_email(name: str, email: str)-> Optional[int]:
+def find_by_email(email: str):
     normalized_email = email.strip().lower()
     with get_connection() as conn:
         row = conn.execute("SELECT * FROM users WHERE email = ?",(normalized_email,)).fetchone()

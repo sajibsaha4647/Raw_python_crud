@@ -30,9 +30,9 @@ def index(req):
         )
         if not rows:
             rows = render("users/_empty.html")
-            msg = req.query.get("msg")
-            alert = render("alert.html", message=msg, kind="success") if msg else ""
-            return html(page("users/index.html", title="Users", rows=rows, alert=alert))
+        msg = req.query.get("msg")
+        alert = render("alert.html", message=msg, kind="success") if msg else ""
+        return html(page("users/index.html", title="Users", rows=rows, alert=alert))
           
 def create(req):
     return _form("Add User", "/users","Create")
