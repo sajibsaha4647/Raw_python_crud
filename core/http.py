@@ -9,13 +9,13 @@ class Request:
         self.params = {}
 
 class Response:
-    def __init__(self,body="",status = 200,header=None):
+    def __init__(self,body="",status = 200,headers=None):
         self.body = body
         self.status = status
-        self.header = header or {"Context-type":"text/html; charset=utf8"}
+        self.headers = headers or {"Content-Type":"text/html; charset=utf-8"}
 
 def html(body,status=200):
     return Response(body,status)
 
-def redirect(locatoin):
-    return Response("",303,{"Locatoin":locatoin})
+def redirect(location):
+    return Response("",303,{"Location":location})

@@ -1,0 +1,13 @@
+<tr>
+  <td>{{ id }}</td>
+  <td>{{ name }}</td>
+  <td>{{ email }}</td>
+  <td>{{ created_at }}</td>
+  <td>
+    <a class="btn" href="/users/{{ id }}/edit">Edit</a>
+    <form class="inline" method="post" action="/users/{{ id }}/delete"
+          onsubmit="return confirm('Delete this user?')">
+      <button class="btn btn-danger" type="submit">Delete</button>
+    </form>
+  </td>
+</tr>

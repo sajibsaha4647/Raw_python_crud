@@ -1,0 +1,14 @@
+<h1>{{ heading }}</h1>
+{{{ alert }}}
+<form method="post" action="{{ action }}">
+  <label>Name
+    <input type="text" name="name" value="{{ name }}" required>
+  </label>
+  <label>Email
+    <input type="email" name="email" value="{{ email }}" required>
+  </label>
+  <p>
+    <button class="btn" type="submit">{{ button }}</button>
+    <a href="/users">Cancel</a>
+  </p>
+</form>

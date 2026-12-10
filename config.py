@@ -1,6 +1,6 @@
 import os
 
-from pathlib import path
+from pathlib import Path as path
 
 BASE_DIR = path(__file__).resolve().parent
 
@@ -18,4 +18,5 @@ load_env(BASE_DIR / ".env")
 HOST = os.getenv("APP_HOST", "127.0.0.1")
 PORT = int(os.getenv("APP_PORT","8000"))
 DB_PATH = BASE_DIR / os.getenv("DB_NAME","app.db")
-TEMPLAETE_DIR = BASE_DIR / "templates"
+# TEMPLAETE_DIR = BASE_DIR / "templates"
+TEMPLATE_DIR = BASE_DIR / "templates"
